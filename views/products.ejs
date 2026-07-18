@@ -1,0 +1,85 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Shop all</h2>
+        <span class="results-meta"><%= totalCount %> product<%= totalCount === 1 ? '' : 's' %></span>
+      </div>
+
+      <div class="filters">
+        <form class="search-form" action="/products" method="GET">
+          <input type="search" name="q" value="<%= q %>" placeholder="Search by name or category…" aria-label="Search products" />
+          <% if (activeCategory) { %>
+            <input type="hidden" name="category" value="<%= activeCategory %>" />
+          <% } %>
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+
+        <% if (categories.length > 0) { %>
+          <div class="category-pills">
+            <a class="pill <%= !activeCategory ? 'active' : '' %>" href="/products<%= q ? '?q=' + encodeURIComponent(q) : '' %>">All</a>
+            <% categories.forEach(function(cat) { %>
+              <a class="pill <%= activeCategory === cat ? 'active' : '' %>"
+                 href="/products?category=<%= encodeURIComponent(cat) %><%= q ? '&q=' + encodeURIComponent(q) : '' %>">
+                <%= cat %>
+              </a>
+            <% }); %>
+          </div>
+        <% } %>
+      </div>
+
+      <% if (products.length === 0) { %>
+        <div class="empty-state">
+          <p>No products match <strong>"<%= q || activeCategory %>"</strong>. Try a different search or category.</p>
+        </div>
+      <% } else { %>
+        <div class="product-grid">
+          <% products.forEach(function(product) { %>
+            <a class="product-card" href="/products/<%= product._id %>">
+              <div class="thumb">
+                <img src="<%= product.image %>" alt="<%= product.name %>" />
+              </div>
+              <div class="body">
+                <span class="category"><%= product.category %></span>
+                <h3><%= product.name %></h3>
+                <div class="row">
+                  <span class="price-tag">$<span class="amount"><%= product.price.toFixed(2) %></span></span>
+                  <span class="stock-pill <%= product.stock === 0 ? 'low' : '' %>">
+                    <%= product.stock === 0 ? 'Out of stock' : product.stock + ' left' %>
+                  </span>
+                </div>
+              </div>
+            </a>
+          <% }); %>
+        </div>
+
+        <% if (totalPages > 1) {
+          function pageHref(p) {
+            const params = new URLSearchParams();
+            if (q) params.set('q', q);
+            if (activeCategory) params.set('category', activeCategory);
+            params.set('page', p);
+            return '/products?' + params.toString();
+          }
+        %>
+          <nav class="pagination" aria-label="Pagination">
+            <a class="<%= currentPage <= 1 ? 'disabled' : '' %>" href="<%= pageHref(currentPage - 1) %>" aria-label="Previous page">&larr;</a>
+            <% for (let p = 1; p <= totalPages; p++) { %>
+              <% if (p === currentPage) { %>
+                <span class="current"><%= p %></span>
+              <% } else { %>
+                <a href="<%= pageHref(p) %>"><%= p %></a>
+              <% } %>
+            <% } %>
+            <a class="<%= currentPage >= totalPages ? 'disabled' : '' %>" href="<%= pageHref(currentPage + 1) %>" aria-label="Next page">&rarr;</a>
+          </nav>
+        <% } %>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

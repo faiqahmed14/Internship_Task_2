@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <p class="breadcrumb">
+        <a href="/">Home</a> / <a href="/books">Books</a> / <a href="/books?author=<%= book.author %>"><%= book.author %></a>
+      </p>
+
+      <div class="details-grid">
+        <div class="details-image">
+          <img src="<%= book.image %>" alt="<%= book.title %>" />
+        </div>
+
+        <div>
+          <span class="category"><%= book.author %></span>
+          <h1><%= book.title %></h1>
+          <div class="details-price">$<%= book.price.toFixed(2) %></div>
+
+          <p><%= book.description || 'No description provided for this book yet.' %></p>
+
+          <div class="details-meta">
+            <span><%= book.stock > 0 ? book.stock + ' in stock' : 'Out of stock' %></span>
+            <span>ISBN: <%= book.isbn %></span>
+            <span>Published: <%= new Date(book.publishedDate).toLocaleDateString() %></span>
+            <% if (book.addedBy && book.addedBy.name) { %>
+              <span>Added by: <%= book.addedBy.name %></span>
+            <% } %>
+          </div>
+
+          <button class="btn btn-primary btn-block" <%= book.stock === 0 ? 'disabled' : '' %>>
+            <%= book.stock === 0 ? 'Out of stock' : 'Add to cart' %>
+          </button>
+        </div>
+      </div>
+
+      <% if (related.length > 0) { %>
+        <div class="section-head" style="margin-top:56px;">
+          <h2>More by <%= book.author %></h2>
+        </div>
+        <div class="product-grid">
+          <% related.forEach(function(item) { %>
+            <a class="product-card" href="/books/<%= item._id %>">
+              <div class="thumb">
+                <img src="<%= item.image %>" alt="<%= item.title %>" />
+              </div>
+              <div class="body">
+                <span class="category"><%= item.author %></span>
+                <h3><%= item.title %></h3>
+                <div class="row">
+                  <span class="price-tag">$<span class="amount"><%= item.price.toFixed(2) %></span></span>
+                </div>
+              </div>
+            </a>
+          <% }); %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

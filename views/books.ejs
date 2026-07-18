@@ -1,0 +1,85 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Shop books</h2>
+        <span class="results-meta"><%= totalCount %> book<%= totalCount === 1 ? '' : 's' %></span>
+      </div>
+
+      <div class="filters">
+        <form class="search-form" action="/books" method="GET">
+          <input type="search" name="q" value="<%= q %>" placeholder="Search by title or author…" aria-label="Search books" />
+          <% if (activeAuthor) { %>
+            <input type="hidden" name="author" value="<%= activeAuthor %>" />
+          <% } %>
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+
+        <% if (authors.length > 0) { %>
+          <div class="category-pills">
+            <a class="pill <%= !activeAuthor ? 'active' : '' %>" href="/books<%= q ? '?q=' + encodeURIComponent(q) : '' %>">All</a>
+            <% authors.forEach(function(name) { %>
+              <a class="pill <%= activeAuthor === name ? 'active' : '' %>"
+                 href="/books?author=<%= encodeURIComponent(name) %><%= q ? '&q=' + encodeURIComponent(q) : '' %>">
+                <%= name %>
+              </a>
+            <% }); %>
+          </div>
+        <% } %>
+      </div>
+
+      <% if (books.length === 0) { %>
+        <div class="empty-state">
+          <p>No books match <strong>"<%= q || activeAuthor %>"</strong>. Try a different search or author.</p>
+        </div>
+      <% } else { %>
+        <div class="product-grid">
+          <% books.forEach(function(book) { %>
+            <a class="product-card" href="/books/<%= book._id %>">
+              <div class="thumb">
+                <img src="<%= book.image %>" alt="<%= book.title %>" />
+              </div>
+              <div class="body">
+                <span class="category"><%= book.author %></span>
+                <h3><%= book.title %></h3>
+                <div class="row">
+                  <span class="price-tag">$<span class="amount"><%= book.price.toFixed(2) %></span></span>
+                  <span class="stock-pill <%= book.stock === 0 ? 'low' : '' %>">
+                    <%= book.stock === 0 ? 'Out of stock' : book.stock + ' left' %>
+                  </span>
+                </div>
+              </div>
+            </a>
+          <% }); %>
+        </div>
+
+        <% if (totalPages > 1) {
+          function pageHref(p) {
+            const params = new URLSearchParams();
+            if (q) params.set('q', q);
+            if (activeAuthor) params.set('author', activeAuthor);
+            params.set('page', p);
+            return '/books?' + params.toString();
+          }
+        %>
+          <nav class="pagination" aria-label="Pagination">
+            <a class="<%= currentPage <= 1 ? 'disabled' : '' %>" href="<%= pageHref(currentPage - 1) %>" aria-label="Previous page">&larr;</a>
+            <% for (let p = 1; p <= totalPages; p++) { %>
+              <% if (p === currentPage) { %>
+                <span class="current"><%= p %></span>
+              <% } else { %>
+                <a href="<%= pageHref(p) %>"><%= p %></a>
+              <% } %>
+            <% } %>
+            <a class="<%= currentPage >= totalPages ? 'disabled' : '' %>" href="<%= pageHref(currentPage + 1) %>" aria-label="Next page">&rarr;</a>
+          </nav>
+        <% } %>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

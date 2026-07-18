@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <rect width="500" height="500" fill="#FBF9F4"/>
+  <rect x="0" y="0" width="500" height="500" fill="none" stroke="#D8D2C2" stroke-width="1"/>
+  <g fill="none" stroke="#1E1D18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M175 190 L175 300 L150 320 L150 340 L340 340 L340 310 L260 300 L235 300 L235 190 Z"/>
+    <path d="M150 340 L150 355 L345 355 L345 335 L340 335 L340 340 Z" fill="#1E1D18" stroke="none"/>
+  </g>
+  <g stroke="#C98A2B" stroke-width="2" fill="none">
+    <line x1="185" y1="210" x2="225" y2="210"/>
+    <line x1="185" y1="230" x2="225" y2="230"/>
+    <line x1="185" y1="250" x2="225" y2="250"/>
+    <circle cx="185" cy="210" r="2.5" fill="#C98A2B"/>
+    <circle cx="225" cy="210" r="2.5" fill="#C98A2B"/>
+    <circle cx="185" cy="230" r="2.5" fill="#C98A2B"/>
+    <circle cx="225" cy="230" r="2.5" fill="#C98A2B"/>
+    <circle cx="185" cy="250" r="2.5" fill="#C98A2B"/>
+    <circle cx="225" cy="250" r="2.5" fill="#C98A2B"/>
+  </g>
+  <text x="250" y="450" font-family="'IBM Plex Mono', monospace" font-size="13" letter-spacing="2" fill="#6B6759" text-anchor="middle">FOOTWEAR</text>
+</svg>

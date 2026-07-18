@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <rect width="500" height="500" fill="#FBF9F4"/>
+  <rect x="0" y="0" width="500" height="500" fill="none" stroke="#D8D2C2" stroke-width="1"/>
+  <g fill="none" stroke="#1E1D18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M160 160 L160 340 C160 340 200 325 250 340 C250 340 250 175 250 175 C200 160 160 160 160 160 Z"/>
+    <path d="M340 160 L340 340 C340 340 300 325 250 340 C250 340 250 175 250 175 C300 160 340 160 340 160 Z"/>
+  </g>
+  <line x1="180" y1="200" x2="228" y2="212" stroke="#C98A2B" stroke-width="2"/>
+  <line x1="180" y1="230" x2="228" y2="240" stroke="#6B6759" stroke-width="1.5"/>
+  <line x1="272" y1="212" x2="320" y2="200" stroke="#C98A2B" stroke-width="2"/>
+  <line x1="272" y1="240" x2="320" y2="230" stroke="#6B6759" stroke-width="1.5"/>
+  <text x="250" y="450" font-family="'IBM Plex Mono', monospace" font-size="13" letter-spacing="2" fill="#6B6759" text-anchor="middle">BOOKS</text>
+</svg>

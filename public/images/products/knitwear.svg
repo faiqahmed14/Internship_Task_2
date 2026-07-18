@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <rect width="500" height="500" fill="#FBF9F4"/>
+  <rect x="0" y="0" width="500" height="500" fill="none" stroke="#D8D2C2" stroke-width="1"/>
+  <g fill="none" stroke="#1E1D18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M175 170 L130 205 L110 250 L150 270 L165 235 L165 370 L335 370 L335 235 L350 270 L390 250 L370 205 L325 170 L275 190 L225 190 Z"/>
+    <path d="M225 190 C225 215 275 215 275 190"/>
+  </g>
+  <g stroke="#C98A2B" stroke-width="2" fill="none">
+    <path d="M180 230 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0"/>
+    <path d="M180 270 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0"/>
+    <path d="M180 310 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0"/>
+  </g>
+  <text x="250" y="450" font-family="'IBM Plex Mono', monospace" font-size="13" letter-spacing="2" fill="#6B6759" text-anchor="middle">KNITWEAR</text>
+</svg>

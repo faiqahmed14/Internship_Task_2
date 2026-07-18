@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <p class="breadcrumb">
+        <a href="/">Home</a> / <a href="/products">Shop</a> / <a href="/products?category=<%= product.category %>"><%= product.category %></a>
+      </p>
+
+      <div class="details-grid">
+        <div class="details-image">
+          <img src="<%= product.image %>" alt="<%= product.name %>" />
+        </div>
+
+        <div>
+          <span class="category"><%= product.category %></span>
+          <h1><%= product.name %></h1>
+          <div class="details-price">$<%= product.price.toFixed(2) %></div>
+
+          <p><%= product.description || 'No description provided for this product yet.' %></p>
+
+          <div class="details-meta">
+            <span><%= product.stock > 0 ? product.stock + ' in stock' : 'Out of stock' %></span>
+            <span>SKU: <%= product._id.toString().slice(-8).toUpperCase() %></span>
+          </div>
+
+          <button class="btn btn-primary btn-block" <%= product.stock === 0 ? 'disabled' : '' %>>
+            <%= product.stock === 0 ? 'Out of stock' : 'Add to cart' %>
+          </button>
+        </div>
+      </div>
+
+      <% if (related.length > 0) { %>
+        <div class="section-head" style="margin-top:56px;">
+          <h2>You might also like</h2>
+        </div>
+        <div class="product-grid">
+          <% related.forEach(function(item) { %>
+            <a class="product-card" href="/products/<%= item._id %>">
+              <div class="thumb">
+                <img src="<%= item.image %>" alt="<%= item.name %>" />
+              </div>
+              <div class="body">
+                <span class="category"><%= item.category %></span>
+                <h3><%= item.name %></h3>
+                <div class="row">
+                  <span class="price-tag">$<span class="amount"><%= item.price.toFixed(2) %></span></span>
+                </div>
+              </div>
+            </a>
+          <% }); %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

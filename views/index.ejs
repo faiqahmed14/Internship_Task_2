@@ -1,0 +1,93 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">New arrivals — autumn drop</p>
+        <h1>Everyday clothing, built to be worn for years.</h1>
+        <p class="lede">Field &amp; Form makes considered basics from honest materials canvas, wool, and full-grain leather that only get better with wear.</p>
+        <div class="hero-actions">
+          <a href="/products" class="btn btn-primary">Shop all products</a>
+          <a href="/products?category=outerwear" class="btn btn-outline">Outerwear</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="/images/hero.svg" alt="Two hangers on a rail holding a canvas jacket and a wool sweater, with a price tag" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Featured products</h2>
+        <a href="/products" class="btn btn-outline">View all</a>
+      </div>
+
+      <% if (featured.length === 0) { %>
+        <div class="empty-state">
+          <p>No products yet — run <code>npm run seed</code> to add sample data.</p>
+        </div>
+      <% } else { %>
+        <div class="product-grid">
+          <% featured.forEach(function(product) { %>
+            <a class="product-card" href="/products/<%= product._id %>">
+              <div class="thumb">
+                <img src="<%= product.image %>" alt="<%= product.name %>" />
+              </div>
+              <div class="body">
+                <span class="category"><%= product.category %></span>
+                <h3><%= product.name %></h3>
+                <div class="row">
+                  <span class="price-tag">$<span class="amount"><%= product.price.toFixed(2) %></span></span>
+                  <span class="stock-pill <%= product.stock === 0 ? 'low' : '' %>">
+                    <%= product.stock === 0 ? 'Out of stock' : product.stock + ' left' %>
+                  </span>
+                </div>
+              </div>
+            </a>
+          <% }); %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Featured books</h2>
+        <a href="/books" class="btn btn-outline">View all</a>
+      </div>
+
+      <% if (featuredBooks.length === 0) { %>
+        <div class="empty-state">
+          <p>No books yet — run <code>npm run seed:books</code> to add sample data.</p>
+        </div>
+      <% } else { %>
+        <div class="product-grid">
+          <% featuredBooks.forEach(function(book) { %>
+            <a class="product-card" href="/books/<%= book._id %>">
+              <div class="thumb">
+                <img src="<%= book.image %>" alt="<%= book.title %>" />
+              </div>
+              <div class="body">
+                <span class="category"><%= book.author %></span>
+                <h3><%= book.title %></h3>
+                <div class="row">
+                  <span class="price-tag">$<span class="amount"><%= book.price.toFixed(2) %></span></span>
+                  <span class="stock-pill <%= book.stock === 0 ? 'low' : '' %>">
+                    <%= book.stock === 0 ? 'Out of stock' : book.stock + ' left' %>
+                  </span>
+                </div>
+              </div>
+            </a>
+          <% }); %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

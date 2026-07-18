@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <rect width="600" height="450" fill="#FBF9F4"/>
+  <rect x="0" y="0" width="600" height="450" fill="none" stroke="#D8D2C2" stroke-width="1"/>
+
+  <!-- rail -->
+  <line x1="60" y1="90" x2="540" y2="90" stroke="#1E1D18" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="60" cy="90" r="5" fill="#1E1D18"/>
+  <circle cx="540" cy="90" r="5" fill="#1E1D18"/>
+
+  <!-- hanger + jacket -->
+  <g fill="none" stroke="#1E1D18" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 90 L150 105 M150 105 C120 105 100 130 150 140 C200 130 180 105 150 105"/>
+    <path d="M120 140 L100 210 L90 320 L120 330 L130 240 L130 380 L280 380 L280 240 L290 330 L320 320 L310 210 L290 140 L260 155 L180 155 Z"/>
+    <path d="M180 155 C180 180 260 180 260 155"/>
+  </g>
+  <line x1="205" y1="165" x2="205" y2="375" stroke="#C98A2B" stroke-width="1.5" stroke-dasharray="2 5"/>
+
+  <!-- hanger + sweater -->
+  <g fill="none" stroke="#1E1D18" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M330 90 L330 105 M330 105 C300 105 280 130 330 140 C380 130 360 105 330 105"/>
+    <path d="M300 140 L280 175 L268 210 L295 225 L305 200 L305 340 L440 340 L440 200 L450 225 L477 210 L465 175 L445 140 L405 158 L345 158 Z"/>
+    <path d="M345 158 C345 180 405 180 405 158"/>
+  </g>
+  <g stroke="#C98A2B" stroke-width="1.5" fill="none">
+    <path d="M300 220 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0"/>
+    <path d="M300 255 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0"/>
+    <path d="M300 290 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0"/>
+  </g>
+
+  <!-- price tag -->
+  <g transform="translate(150,300) rotate(12)">
+    <path d="M0 0 L40 0 L52 12 L40 24 L0 24 Z" fill="#FBF9F4" stroke="#1E1D18" stroke-width="2"/>
+    <circle cx="8" cy="12" r="2.5" fill="#1E1D18"/>
+  </g>
+
+  <text x="300" y="425" font-family="'IBM Plex Mono', monospace" font-size="13" letter-spacing="2" fill="#6B6759" text-anchor="middle">AUTUMN COLLECTION</text>
+</svg>

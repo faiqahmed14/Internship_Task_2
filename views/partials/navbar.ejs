@@ -1,0 +1,48 @@
+<header class="site-header">
+  <div class="container">
+    <nav class="nav">
+      <a href="/" class="brand">My App</a>
+
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/products">Shop</a>
+        <a href="/books">Books</a>
+        <% if (locals.currentUser) { %>
+          <a href="/products/new">Add product</a>
+          <a href="/books/new">Add book</a>
+        <% } %>
+      </div>
+
+      <div class="nav-actions">
+        <form class="nav-search" action="/products" method="GET">
+          <input type="search" name="q" placeholder="Search products…" aria-label="Search products" />
+        </form>
+
+        <% if (locals.currentUser) { %>
+          <form action="/logout" method="POST">
+            <button type="submit" class="btn btn-outline">Log out</button>
+          </form>
+        <% } else { %>
+          <a href="/login" class="btn btn-outline">Log in</a>
+        <% } %>
+
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu">
+      <a href="/">Home</a>
+      <a href="/products">Shop</a>
+      <a href="/books">Books</a>
+      <% if (locals.currentUser) { %>
+        <a href="/products/new">Add product</a>
+        <a href="/books/new">Add book</a>
+      <% } %>
+      <form action="/products" method="GET">
+        <input type="search" name="q" placeholder="Search products…" aria-label="Search products" style="width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:3px;" />
+      </form>
+    </div>
+  </div>
+</header>
